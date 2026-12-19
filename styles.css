@@ -268,6 +268,21 @@ strong {
   color: var(--ink-2);
 }
 
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 28px;
+}
+
+.hero-links a {
+  color: var(--ink-2);
+}
+
+.hero-links a:hover {
+  color: var(--accent);
+}
+
 .plate {
   display: flex;
   flex-direction: column;
@@ -648,6 +663,36 @@ strong {
 
 .paper-press .label {
   margin-right: 2px;
+}
+
+/* Collapsed lists: extra papers and earlier news years */
+.papers.is-collapsed > .paper:nth-child(n + 3) {
+  display: none;
+}
+
+.year-group[hidden] {
+  display: none;
+}
+
+.more {
+  display: block;
+  margin-top: 20px;
+  padding: 6px 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.more:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.more-news {
+  margin-top: 40px;
 }
 
 .research-foot {
@@ -1090,17 +1135,25 @@ strong {
 
 /* Closing cycle: read, write, reason, act */
 .loop {
-  display: grid;
-  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 32px clamp(32px, 4vw, 64px);
   align-items: center;
   margin: 0 0 clamp(48px, 5vw, 80px);
 }
 
+/* The caption sits beside the cycle only while it keeps a readable measure;
+   otherwise it wraps below */
 .loop-cycle {
-  width: 100%;
+  flex: 1 1 460px;
+  min-width: 0;
+  max-width: 600px;
   height: auto;
   overflow: visible;
+}
+
+.loop figcaption {
+  flex: 1 1 260px;
 }
 
 .lc-track { fill: none; stroke: var(--ink); stroke-opacity: 0.45; }
@@ -1262,6 +1315,7 @@ strong {
 
 @media (max-width: 760px) {
   .loop {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
 
