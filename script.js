@@ -96,58 +96,6 @@ viewer.addEventListener("click", (event) => {
   }
 });
 
-// Collapse long lists behind a toggle. Without JavaScript everything stays visible.
-const makeToggle = (className, labels, onToggle) => {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = `more label ${className}`;
-  let expanded = false;
-  const render = () => {
-    button.textContent = expanded ? labels.less : labels.more;
-    button.setAttribute("aria-expanded", String(expanded));
-    onToggle(expanded);
-  };
-  button.addEventListener("click", () => {
-    expanded = !expanded;
-    render();
-    // Collapsing removes content above the button; keep it in view
-    if (!expanded) button.scrollIntoView({ block: "center" });
-  });
-  render();
-  return button;
-};
-
-// Research: two papers per theme, the rest on demand
-const PAPERS_SHOWN = 2;
-
-document.querySelectorAll(".papers").forEach((list) => {
-  const count = list.children.length;
-  if (count <= PAPERS_SHOWN) return;
-  list.after(
-    makeToggle(
-      "more-papers",
-      { more: `Show all ${count} papers`, less: "Show fewer" },
-      (expanded) => list.classList.toggle("is-collapsed", !expanded)
-    )
-  );
-});
-
-// News: the two most recent years, earlier ones on demand
-const YEARS_SHOWN = 2;
-const earlierYears = [...document.querySelectorAll("#news .year-group")].slice(YEARS_SHOWN);
-
-if (earlierYears.length) {
-  const years = earlierYears.map((group) => group.querySelector(".year").textContent.trim());
-  const range = years.length > 1 ? `${years[years.length - 1]}–${years[0]}` : years[0];
-  earlierYears[earlierYears.length - 1].after(
-    makeToggle(
-      "more-news",
-      { more: `Show earlier news (${range})`, less: "Hide earlier news" },
-      (expanded) => earlierYears.forEach((group) => (group.hidden = !expanded))
-    )
-  );
-}
-
 // Copy an email address to the clipboard
 document.querySelectorAll(".copy").forEach((button) => {
   button.addEventListener("click", async () => {
